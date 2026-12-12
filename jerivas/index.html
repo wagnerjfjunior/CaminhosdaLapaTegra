@@ -111,22 +111,33 @@
 </main>
 <footer class="footer" data-mnt-commercial-footer><div class="wrap footer-standard"><img src="https://s3-gdigital.s3.amazonaws.com/gdigital/313/Logo_Tegra_Amarelo%20666X375%20SemFundo.webp" alt="Tegra" width="96" height="54" loading="lazy" decoding="async"><p>Página de atendimento imobiliário do Caminhos da Lapa. Informações de unidades, disponibilidade e condições devem ser confirmadas diretamente no atendimento. Imagens, perspectivas, preços e condições podem ser atualizados sem aviso prévio.</p><p>Empreendimentos entregues podem ter oportunidades particulares ou pontuais, sempre sujeitas à confirmação. Nova Vivere, Garden Design e outras opções comerciais são apresentadas em páginas específicas do MoreNumTegra. <span data-mnt-footer-address>Jerivás · Rua Fortunato Ferraz, 250 · Lapa · São Paulo/SP.</span></p><p><strong>Sabrina da Tegra · Corretora Tegra Vendas · CRECI-SP 209.905-F.</strong><br><a href="tel:+5511960779328">(11) 96077-9328</a> · <a href="https://corretor.tegravendas.com.br/sabrina/sp" target="_blank" rel="noopener noreferrer">perfil oficial Tegra Vendas</a></p></div></footer>
 <nav class="quick" aria-label="Ações rápidas"><a class="quick-main" href="#contato">Consultar Jerivás</a><a class="quick-wa" href="https://wa.me/5511960779328?text=Ol%C3%A1%2C%20quero%20consultar%20oportunidades%20no%20Jeriv%C3%A1s%20Caminhos%20da%20Lapa." data-placement="floating" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><img src="https://s3-gdigital.s3.amazonaws.com/gdigital/313/whatsapp-removebg.webp" alt="" width="32" height="32" aria-hidden="true"></a></nav>
+<script src="/assets/consent-v3.js"></script>
 <script>
 (()=>{"use strict";
 const page="jerivas",project="Caminhos da Lapa Jerivás",endpoint="https://back.gdigital.com.br/form/register",prod=["caminhosdalapategra.com.br","www.caminhosdalapategra.com.br"];
-const emit=(event,extra={})=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event,cdl_event_version:1,page_identity:page,project_name:project,...extra})};
-emit("cdl_page_view",{funnel_stage:"discovery"});
+const emit=(event,extra={})=>{
+  if(!window.CDLConsent?.allowed("analytics"))return;
+  window.dataLayer.push({event,cdl_event_version:1,page_identity:page,project_name:project,...extra});
+};
+let viewed=false;
+function pageView(){
+  if(viewed||!window.CDLConsent?.allowed("analytics"))return;
+  viewed=true;
+  emit("cdl_page_view",{funnel_stage:"discovery"});
+}
+document.addEventListener("cdl:consent-changed",pageView);
+pageView();
 const items=[...document.querySelectorAll("[data-gallery-open]")],lb=document.querySelector("[data-lightbox]"),lbimg=lb?.querySelector("img");
 items.forEach((b,i)=>b.addEventListener("click",()=>{if(lb&&lbimg){lbimg.src=b.querySelector("img").src;lbimg.alt=b.querySelector("img").alt;lb.hidden=false;document.body.style.overflow="hidden";emit("cdl_gallery_open",{gallery_index:i+1})}}));
 document.querySelector("[data-lightbox-close]")?.addEventListener("click",()=>{lb.hidden=true;document.body.style.overflow=""});
 document.querySelectorAll("[data-plant]").forEach(a=>a.addEventListener("click",()=>emit("cdl_plant_open",{plant:a.dataset.plant})));
 document.querySelector("[data-tour]")?.addEventListener("click",()=>emit("cdl_tour_open"));
 document.querySelector("[data-map]")?.addEventListener("click",()=>emit("cdl_map_interaction"));
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.addEventListener("click",()=>emit("cdl_whatsapp_click",{placement:a.dataset.placement||"content"})));
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.addEventListener("click",()=>emit("cdl_whatsapp_click",{contact_channel:"whatsapp",intent_type:"whatsapp_contact",funnel_stage:"intent",placement:a.dataset.placement||"content"})));
 document.querySelectorAll('a[href*="moretegra.com.br"]').forEach(a=>a.addEventListener("click",()=>emit("cdl_handoff_click",{target:a.dataset.target||a.textContent.trim()})));
 const form=document.querySelector("[data-cdl-form]");let started=false;
-form?.addEventListener("focusin",()=>{if(!started){started=true;emit("cdl_form_start",{form_id:46})}});
-form?.addEventListener("submit",async e=>{e.preventDefault();const status=form.querySelector("[data-status]"),button=form.querySelector("button[type=submit]");if(form.company_website?.value)return;if(!form.reportValidity())return;emit("cdl_form_submit_attempt",{form_id:46,intent:form.elements["texto-livre"]?.value||""});if(!prod.includes(location.hostname)){status.textContent="Prévia local: envio desativado para não criar lead de teste.";return}const fd=new FormData(form),ddi=fd.get("pais")||"+55",phone=String(fd.get("telefone_display")||"").replace(/\D/g,"");fd.set("telefone",String(ddi).replace(/\D/g,"")+phone);fd.delete("telefone_display");fd.delete("pais");fd.set("texto-livre",(fd.get("texto-livre")||"Interesse")+" | Jerivás Caminhos da Lapa");button.disabled=true;status.textContent="Enviando...";try{const res=await fetch(endpoint,{method:"POST",body:fd,mode:"cors",credentials:"omit"});if(!res.ok)throw new Error("HTTP "+res.status);status.textContent="Solicitação enviada. O atendimento entrará em contato.";emit("cdl_lead_success",{form_id:46});form.reset()}catch(err){status.textContent="Não foi possível enviar agora. Use o WhatsApp.";emit("cdl_form_error",{form_id:46})}finally{button.disabled=false}});
+form?.addEventListener("focusin",()=>{if(!started&&window.CDLConsent?.allowed("analytics")){started=true;emit("cdl_form_start",{form_id:46})}});
+form?.addEventListener("submit",async e=>{e.preventDefault();const status=form.querySelector("[data-status]"),button=form.querySelector("button[type=submit]");if(form.company_website?.value)return;if(!form.reportValidity())return;emit("cdl_form_submit_attempt",{form_id:46});if(!prod.includes(location.hostname)){status.textContent="Prévia local: envio desativado para não criar lead de teste.";return}const fd=new FormData(form),ddi=fd.get("pais")||"+55",phone=String(fd.get("telefone_display")||"").replace(/\D/g,"");fd.set("telefone",String(ddi).replace(/\D/g,"")+phone);fd.delete("telefone_display");fd.delete("pais");fd.set("texto-livre",(fd.get("texto-livre")||"Interesse")+" | Jerivás Caminhos da Lapa");button.disabled=true;status.textContent="Enviando...";try{const res=await fetch(endpoint,{method:"POST",body:fd,mode:"cors",credentials:"omit"});if(!res.ok)throw new Error("HTTP "+res.status);status.textContent="Solicitação enviada. O atendimento entrará em contato.";emit("cdl_lead_success",{form_id:46});form.reset()}catch(err){status.textContent="Não foi possível enviar agora. Use o WhatsApp.";emit("cdl_form_error",{form_id:46})}finally{button.disabled=false}});
 })();
 </script>
 

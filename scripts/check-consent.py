@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True)
+    browser=pw.chromium.launch(channel='chrome', headless=True)
     for slug in ('','elo/','eloduo/','home-club/','reserva/','jerivas/'):
         tab=browser.new_page(viewport={'width':390,'height':844})
         errors=[]

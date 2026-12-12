@@ -91,16 +91,27 @@
 </main>
 <footer class="footer-home"><div class="wrap footer-standard"><img src="https://s3-gdigital.s3.amazonaws.com/gdigital/313/Logo_Tegra_Amarelo%20666X375%20SemFundo.webp" alt="Tegra" width="96" height="54" loading="lazy"><p>Site especializado no Caminhos da Lapa, Vila Anastácio e Lapa. Não é o site institucional da Tegra. Informações de disponibilidade, preços e condições devem ser confirmadas no atendimento.</p><p>Caminhos da Lapa · Vila Anastácio · Lapa · São Paulo/SP.</p><p>Estande de atendimento Tegra Caminhos da Lapa · Rua Fortunato Ferraz, 625 · São Paulo/SP · CEP 05093-000.</p><p><strong>Sabrina da Tegra · Corretora Tegra Vendas · CRECI-SP 209.905-F.</strong><br><a href="tel:+5511960779328">(11) 96077-9328</a></p></div></footer>
 <div class="quick" aria-label="Ações rápidas"><a class="quick-main" href="#contato">Ver oportunidades</a><a class="quick-wa" href="https://wa.me/5511960779328?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Caminhos%20da%20Lapa." data-placement="floating" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><img src="https://s3-gdigital.s3.amazonaws.com/gdigital/313/whatsapp-removebg.webp" alt="" width="32" height="32" aria-hidden="true"></a></div>
+<script src="/assets/consent-v3.js"></script>
 <script>
 (()=>{"use strict";
 const page="home",project="Caminhos da Lapa",endpoint="https://back.gdigital.com.br/form/register",prod=["caminhosdalapategra.com.br","www.caminhosdalapategra.com.br"];
-const emit=(event,extra={})=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event,cdl_event_version:1,page_identity:page,project_name:project,...extra})};
-emit("cdl_page_view",{page_type:"master_development",location_cluster:"Vila Anastácio/Lapa",funnel_stage:"discovery"});
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.addEventListener("click",()=>emit("cdl_whatsapp_click",{placement:a.dataset.placement||"content"})));
+const emit=(event,extra={})=>{
+  if(!window.CDLConsent?.allowed("analytics"))return;
+  window.dataLayer.push({event,cdl_event_version:1,page_identity:page,project_name:project,...extra});
+};
+let viewed=false;
+function pageView(){
+  if(viewed||!window.CDLConsent?.allowed("analytics"))return;
+  viewed=true;
+  emit("cdl_page_view",{page_type:"master_development",location_cluster:"Vila Anastácio/Lapa",funnel_stage:"discovery"});
+}
+document.addEventListener("cdl:consent-changed",pageView);
+pageView();
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.addEventListener("click",()=>emit("cdl_whatsapp_click",{contact_channel:"whatsapp",intent_type:"whatsapp_contact",funnel_stage:"intent",placement:a.dataset.placement||"content"})));
 document.querySelectorAll('a[href*="moretegra.com.br"]').forEach(a=>a.addEventListener("click",()=>emit("cdl_handoff_click",{target:a.textContent.trim()})));
 const form=document.querySelector("[data-cdl-form]");let started=false;
-form?.addEventListener("focusin",()=>{if(!started){started=true;emit("cdl_form_start",{form_id:46})}});
-form?.addEventListener("submit",async e=>{e.preventDefault();const status=form.querySelector("[data-status]"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;emit("cdl_form_submit_attempt",{form_id:46,intent:form.elements["texto-livre"]?.value||""});if(!prod.includes(location.hostname)){status.textContent="Prévia local: envio desativado para não criar lead de teste.";return}const fd=new FormData(form),phone=String(fd.get("telefone_display")||"").replace(/\D/g,"");fd.set("telefone","55"+phone);fd.delete("telefone_display");fd.set("texto-livre",(fd.get("texto-livre")||"Interesse")+" | Caminhos da Lapa");button.disabled=true;status.textContent="Enviando...";try{const res=await fetch(endpoint,{method:"POST",body:fd,mode:"cors",credentials:"omit"});if(!res.ok)throw new Error("HTTP "+res.status);status.textContent="Solicitação enviada. O atendimento entrará em contato.";emit("cdl_lead_success",{form_id:46});form.reset()}catch(err){status.textContent="Não foi possível enviar agora. Use o WhatsApp.";emit("cdl_form_error",{form_id:46})}finally{button.disabled=false}});
+form?.addEventListener("focusin",()=>{if(!started&&window.CDLConsent?.allowed("analytics")){started=true;emit("cdl_form_start",{form_id:46})}});
+form?.addEventListener("submit",async e=>{e.preventDefault();const status=form.querySelector("[data-status]"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;emit("cdl_form_submit_attempt",{form_id:46});if(!prod.includes(location.hostname)){status.textContent="Prévia local: envio desativado para não criar lead de teste.";return}const fd=new FormData(form),phone=String(fd.get("telefone_display")||"").replace(/\D/g,"");fd.set("telefone","55"+phone);fd.delete("telefone_display");fd.set("texto-livre",(fd.get("texto-livre")||"Interesse")+" | Caminhos da Lapa");button.disabled=true;status.textContent="Enviando...";try{const res=await fetch(endpoint,{method:"POST",body:fd,mode:"cors",credentials:"omit"});if(!res.ok)throw new Error("HTTP "+res.status);status.textContent="Solicitação enviada. O atendimento entrará em contato.";emit("cdl_lead_success",{form_id:46});form.reset()}catch(err){status.textContent="Não foi possível enviar agora. Use o WhatsApp.";emit("cdl_form_error",{form_id:46})}finally{button.disabled=false}});
 })();
 </script>
 </body></html>

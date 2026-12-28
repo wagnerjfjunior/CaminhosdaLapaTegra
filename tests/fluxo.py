@@ -24,7 +24,7 @@ with sync_playwright() as pw:
                 return r.fulfill(path=f, content_type=MIME.get(f.suffix, "application/octet-stream")) if f.is_file() else r.fulfill(status=404, body="")
             if "gdigital.com.br/form" in q.url:
                 c = campos((q.post_data_buffer or b"").decode("utf-8")); posts.append(c)
-                lead = {"id": 1, "register_form": 46, "status": "active", "origin": "Cadastro formulario", "name": c.get("nome"), "email": c.get("email"), "phone": c.get("telefone")}
+                lead = {"id": 1, "register_form": 46, "status": "active", "origin": "Painel antigo", "name": c.get("nome"), "email": c.get("email"), "phone": c.get("telefone")}
                 return r.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json", body=json.dumps({"lead": lead} if ack else {"ok": 1}))
             fora.append(q.url)
             if "wa.me" in q.url: return r.fulfill(status=200, body="wa")

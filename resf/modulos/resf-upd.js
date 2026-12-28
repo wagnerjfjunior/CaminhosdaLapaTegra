@@ -7,7 +7,7 @@
   'use strict';
   const w = options.window;
   const project = options.project;
-  const hosts = {{{l}}: 'www.{{DOMINIO}}'};
+  const hosts = {{{l}}: '{{HOST}}'};
   const host = hosts[project];
   if (!host || typeof options.hasConsent !== 'function') throw new Error('Invalid UPD configuration');
   const key = project + '.upd.pending.v1';

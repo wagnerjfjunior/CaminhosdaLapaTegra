@@ -97,8 +97,8 @@ if (!p || !p.analytics) { try { w.clarity("consent", false); } catch (e) {} }
 function maskForms() {
 try { var f = d.querySelectorAll("form"); for (var n = 0; n < f.length; n++) f[n].setAttribute("data-clarity-mask", "true"); } catch (e) {}
 }
-function loadClarityPartial() {
-if (!live || !CLARITY || clarityStarted || !state || !state.analytics || state.marketing) return;
+function loadClarity() {
+if (!live || !CLARITY || clarityStarted || !state || !state.analytics) return;
 clarityStarted = true;
 try { if (w.__cdlClarityLoaded || d.querySelector("script[src*='clarity.ms/tag/']")) return; } catch (e) {}
 w.__cdlClarityLoaded = true;
@@ -107,7 +107,7 @@ if (d.readyState === "loading" && d.addEventListener) d.addEventListener("DOMCon
 if (typeof w.clarity !== "function") w.clarity = function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
 clarityConsent(state);
 var j = d.createElement("script"); j.async = true; j.src = "https://www.clarity.ms/tag/" + encodeURIComponent(CLARITY);
-j.setAttribute("data-cdl-clarity-partial", "");
+j.setAttribute("data-cdl-clarity", "");
 d.head.appendChild(j);
 }
 function loadGTM() {
@@ -145,7 +145,7 @@ gtag("consent", "update", flags(p));
 if (!live) return;
 if (p && (p.analytics || p.marketing)) loadGTM();
 if (p && p.analytics) loadWV();
-if (p && p.analytics && !p.marketing) loadClarityPartial();
+if (p && p.analytics) loadClarity();
 clarityConsent(p);
 if (notify || (p && !previous && gtmStarted)) announce(p);
 if (notify && !same(previous, p)) d.dispatchEvent(new Event("cdl:consent-changed"));

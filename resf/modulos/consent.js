@@ -123,10 +123,10 @@
     // Mesmo contrato da tag Clarity do GTM: todo formulário é mascarado antes da gravação.
     try { var f = d.querySelectorAll("form"); for (var n = 0; n < f.length; n++) f[n].setAttribute("data-clarity-mask", "true"); } catch (e) {}
   }
-  function loadClarityPartial() {
-    // A tag do GTM só inicia o Clarity com analytics E marketing. Para só analytics o site carrega
-    // o mesmo projeto uma única vez, com publicidade explicitamente negada.
-    if (!live || !CLARITY || clarityStarted || !state || !state.analytics || state.marketing) return;
+  function loadClarity() {
+    // O site carrega o Clarity uma única vez, com ou sem publicidade; clarityConsent informa a escolha.
+    // Contêiner antigo que ainda tenha a tag do Clarity não duplica: vale a marca __{{l}}ClarityLoaded.
+    if (!live || !CLARITY || clarityStarted || !state || !state.analytics) return;
     clarityStarted = true;
     try { if (w.__{{l}}ClarityLoaded || d.querySelector("script[src*='clarity.ms/tag/']")) return; } catch (e) {}
     w.__{{l}}ClarityLoaded = true;
@@ -135,7 +135,7 @@
     if (typeof w.clarity !== "function") w.clarity = function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
     clarityConsent(state);
     var j = d.createElement("script"); j.async = true; j.src = "https://www.clarity.ms/tag/" + encodeURIComponent(CLARITY);
-    j.setAttribute("data-{{l}}-clarity-partial", "");
+    j.setAttribute("data-{{l}}-clarity", "");
     d.head.appendChild(j);
   }
   function loadGTM() {
@@ -177,7 +177,7 @@
     if (!live) return;
     if (p && (p.analytics || p.marketing)) loadGTM();
     if (p && p.analytics) loadWV();
-    if (p && p.analytics && !p.marketing) loadClarityPartial();
+    if (p && p.analytics) loadClarity();
     clarityConsent(p);
     if (notify || (p && !previous && gtmStarted)) announce(p);
     if (notify && !same(previous, p)) d.dispatchEvent(new Event("{{l}}:consent-changed"));

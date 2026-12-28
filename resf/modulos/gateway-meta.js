@@ -6,7 +6,7 @@
  * Muda: host, projeto, endpoint e Pixel vêm de {{U}}_CONFIG; sem pixel configurado o módulo não faz nada. */
 (function (w, d) {
   "use strict";
-  var HOST = "www.{{DOMINIO}}", G = (w.{{U}}_CONFIG || {}).gateway || {};
+  var HOST = "{{HOST}}", G = (w.{{U}}_CONFIG || {}).gateway || {};
   if (w.{{U}}GW || !w.location || w.location.hostname !== HOST || w.location.protocol !== "https:" || !G.key) return;
 
   var ENDPOINT = G.endpoint + "?k=" + encodeURIComponent(G.key);

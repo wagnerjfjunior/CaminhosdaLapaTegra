@@ -33,10 +33,10 @@ ${rendas.length ? `<label for="${l}-wag-renda">Renda familiar mensal</label><sel
 export const obrigado = (l, voltar = "/", rotulo = "Voltar ao início") => `<section class="rs-obrigado" data-${l}-thanks><div class="wrap"><h1>Obrigado pelo contato</h1><div class="thanks-pt"><p data-thanks-ok hidden>Recebemos o seu cadastro. Um corretor fala com você em breve, pelo telefone, WhatsApp ou e-mail informado.</p><p data-thanks-neutral>Esta é a página de confirmação de cadastro. Se você acabou de enviar o formulário, um corretor falará com você. Caso contrário, volte ao início.</p></div><p><a class="rs-voltar" href="${voltar}">${rotulo}</a></p></div></section>`;
 
 /* flags: { META, RENDA, MAPA }. Blocos <!--X-->…<!--/X--> e <!--SEM-X-->…<!--/X-->. */
-export function politica({ sigla, dominio, data, controlador, creci, email, flags = {} }) {
+export function politica({ sigla, dominio, host, data, controlador, creci, email, flags = {} }) {
   let t = aqui("./politica-privacidade.tpl");
   for (const f of ["META", "RENDA", "MAPA"]) t = t.replace(new RegExp(`<!--(SEM-)?${f}-->([\\s\\S]*?)<!--/${f}-->`, "g"), (_, sem, c) => !!sem === !flags[f] ? c : "");
-  t = t.replaceAll("{{l}}", sigla).replaceAll("{{DOMINIO}}", dominio).replaceAll("{{DATA}}", data).replaceAll("{{CONTROLADOR}}", x(controlador)).replaceAll("{{CRECI}}", x(creci)).replaceAll("{{EMAIL}}", x(email));
+  t = t.replaceAll("{{l}}", sigla).replaceAll("{{HOST}}", host || "www." + dominio).replaceAll("{{DOMINIO}}", dominio).replaceAll("{{DATA}}", data).replaceAll("{{CONTROLADOR}}", x(controlador)).replaceAll("{{CRECI}}", x(creci)).replaceAll("{{EMAIL}}", x(email));
   const falta = t.match(/\{\{\w+\}\}|<!--\/?[A-Z-]+-->/); if (falta) throw new Error("RESF política: sobrou " + falta[0]);
   return t;
 }

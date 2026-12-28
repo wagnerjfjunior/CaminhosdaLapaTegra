@@ -8,13 +8,14 @@ import crypto from "node:crypto";
 export const ORDEM = ["consent", "resf-upd", "upd-bridge", "gateway-meta", "lead-marker", "measurement", "attribution", "phone-resf-v1", "lead-adapter", "lead-form", "lead-thanks", "wa-gate"];
 const PASTA = new URL("./modulos/", import.meta.url);
 
-export function validar({ sigla, nome, dominio, form, config: c = {} }) {
+export function validar({ sigla, nome, dominio, host, form, config: c = {} }) {
   const e = [];
+  if (host && ![dominio, "www." + dominio].includes(host)) e.push("host: o próprio domínio, com ou sem www");
   if (!/^[a-z]{2,4}$/.test(sigla || "")) e.push("sigla: 2 a 4 letras minúsculas");
   if (!nome) e.push("nome");
   if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dominio || "") || /^www\./.test(dominio || "")) e.push("dominio sem www");
   if (!/^\d{1,4}$/.test(String(form || ""))) e.push("form: número do formulário da Greenn");
-  if (!Array.isArray(c.hosts) || !c.hosts.length) e.push("config.hosts");
+  if (!Array.isArray(c.hosts) || c.hosts.join() !== (host || "www." + dominio)) e.push("config.hosts: exatamente o endereço canônico");
   if (c.gtmId && !/^GTM-[A-Z0-9]+$/.test(c.gtmId)) e.push("config.gtmId");
   if (c.gtmId && !/^G-[A-Z0-9]{6,12}$/.test(c.ga4Id || "")) e.push("config.ga4Id é obrigatório com GTM");
   if (!Array.isArray(c.ids) || !c.ids.length) e.push("config.ids: sem lista de páginas nenhuma conversão é aceita");
@@ -24,7 +25,9 @@ export function validar({ sigla, nome, dominio, form, config: c = {} }) {
   if (c.obrigado && !["/obrigado", "/obrigado/"].includes(c.obrigado)) e.push("config.obrigado: só /obrigado ou /obrigado/ (medição e Meta conferem essa rota)");
   if (e.length) throw new Error("RESF runtime: configuração inválida → " + e.join("; "));
 }
-export const trocar = (txt, s) => txt.replaceAll("{{DOMINIO_RE}}", s.dominio.replaceAll(".", "\\.")).replaceAll("{{DOMINIO}}", s.dominio)
+/* Endereço canônico: www por padrão. Site que já ranqueia sem www informa host = dominio, para nenhum endereço mudar. */
+export const hostDe = s => s.host || "www." + s.dominio;
+export const trocar = (txt, s) => txt.replaceAll("{{HOST}}", hostDe(s)).replaceAll("{{DOMINIO_RE}}", s.dominio.replaceAll(".", "\\.")).replaceAll("{{DOMINIO}}", s.dominio)
   .replaceAll("{{NOME}}", s.nome).replaceAll("{{U}}", s.sigla.toUpperCase()).replaceAll("{{l}}", s.sigla).replaceAll("{{N}}", String(s.form));
 
 /* Arquivos que o build PRECISA publicar na raiz do site, além do site.js. Sem isto a velocidade real não é medida. */

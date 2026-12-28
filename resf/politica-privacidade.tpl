@@ -3,7 +3,7 @@
 <p class="note">{{DOMINIO}} · Última atualização: {{DATA}}</p>
 
 <h2>1. Quem somos</h2>
-<p>Esta política explica como o site <strong>www.{{DOMINIO}}</strong> trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+<p>Esta política explica como o site <strong>{{HOST}}</strong> trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 <p>O controlador dos dados e o canal de contato estão identificados na seção 14, ao final.</p>
 
 <h2>2. Quais dados tratamos e para quê</h2>

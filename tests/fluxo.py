@@ -61,7 +61,7 @@ with sync_playwright() as pw:
             s = n(t, "cdl_lead_success"); assert len(s) == 1 and s[0]["page_identity"] == pag and s[0]["placement"] == "whatsapp_modal", s; t.reload(); assert not n(t, "cdl_lead_success")
         assert len(posts) == 1 and not erros, erros
         t.goto(H + rota); t.evaluate("scrollTo(0,document.body.scrollHeight)"); t.click("[data-cdl-manage]"); t.click("[data-cdl-reject]"); t.wait_for_timeout(300)
-        assert not t.evaluate("CDLConsent.allowed('analytics')") and t.evaluate("window['ga-disable-G-3LN8SFKYGW']") is True; ctx.close()
+        assert not t.evaluate("CDLConsent.allowed('analytics')") and t.evaluate("window['ga-disable-G-PMFXKF7HX1']") is True; ctx.close()
 
         # Largura: sem rolagem lateral em celular estreito.
         ctx, t, *_ = nova(larg=320); t.goto(H + rota); assert t.evaluate("document.documentElement.scrollWidth") <= 320, rota; ctx.close(); print("PASS", rota)

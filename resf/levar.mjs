@@ -8,9 +8,11 @@ if (process.argv[2] === "--conferir") {
   erros.forEach(e => console.error("ERRO resf/" + e)); console.log(`resf ${v.commit.slice(0, 7)}: ${at.length} arquivos, ${erros.length} erros`); process.exit(erros.length ? 1 : 0);
 }
 const site = process.argv[2]; if (!site || !fs.existsSync(site)) throw new Error("informe a pasta do site");
+const wv = ["../web-vitals/resf-web-vitals.js", "resf-web-vitals.js"].map(x => path.join(AQUI, x)).find(f => fs.existsSync(f));
+if (!wv || !fs.existsSync(path.join(AQUI, "../web-vitals"))) throw new Error("leve a partir do repositório do RESF, não da cópia de um site");
 const dest = path.join(site, "resf"); fs.rmSync(dest, { recursive: true, force: true });
 const arquivos = {};
 for (const f of lista(AQUI)) { const o = path.join(AQUI, f), d = path.join(dest, f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(o, d); arquivos[f] = sha(o); }
-const wv = path.join(AQUI, "../web-vitals/resf-web-vitals.js"); fs.copyFileSync(wv, path.join(dest, "resf-web-vitals.js")); arquivos["resf-web-vitals.js"] = sha(wv);
+fs.copyFileSync(wv, path.join(dest, "resf-web-vitals.js")); arquivos["resf-web-vitals.js"] = sha(wv);
 fs.writeFileSync(path.join(dest, "VERSAO.json"), JSON.stringify({ origem: "wagnerjfjunior/Blogs-sites-portais-seo", commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: AQUI }).toString().trim(), arquivos }, null, 1) + "\n");
 console.log(`resf levado: ${Object.keys(arquivos).length} arquivos`);

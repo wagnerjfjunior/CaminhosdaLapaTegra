@@ -251,7 +251,10 @@ if (revoked) w.location.reload();
 w.addEventListener("pageshow", function (e) {
 if (!e.persisted || !state) return;
 var p = read();
-if (!((state.analytics && !(p && p.analytics)) || (state.marketing && !(p && p.marketing)))) return;
+if (!((state.analytics && !(p && p.analytics)) || (state.marketing && !(p && p.marketing)))) {
+if (!same(state, p)) { apply(p, true); refreshUI(); }
+return;
+}
 e.stopImmediatePropagation();
 gate(p); cleanup(); w.location.reload();
 });

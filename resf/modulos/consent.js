@@ -307,7 +307,11 @@
   w.addEventListener("pageshow", function (e) {
     if (!e.persisted || !state) return;
     var p = read();
-    if (!((state.analytics && !(p && p.analytics)) || (state.marketing && !(p && p.marketing)))) return;
+    if (!((state.analytics && !(p && p.analytics)) || (state.marketing && !(p && p.marketing)))) {
+      // Mudou só o aceite de e-mail/telefone, ou algo foi liberado: atualiza sem recarregar, para o formulário preenchido não se perder.
+      if (!same(state, p)) { apply(p, true); refreshUI(); }
+      return;
+    }
     e.stopImmediatePropagation();
     gate(p); cleanup(); w.location.reload();
   });

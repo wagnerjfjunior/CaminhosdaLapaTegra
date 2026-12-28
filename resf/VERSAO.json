@@ -1,10 +1,10 @@
 {
  "origem": "wagnerjfjunior/Blogs-sites-portais-seo",
- "commit": "d33ed434d904761478c5cba29a2aff54232966a1",
+ "commit": "40fe9c7721f009945a3b838cdcb4582cc8e3a466",
  "arquivos": {
-  "levar.mjs": "a0eb7326c6c7fc3da70ea514f87c9b8b2c4486cc3810f84107e2e82da7bd79cd",
+  "levar.mjs": "e14a638988f64961107242a350ebeddcd375ccedbeab0cf577ef3b058b21067f",
   "modulos/attribution.js": "a839befe4be86355908c2cd952c04084320275e95a9dda99581b17e6c97c2248",
-  "modulos/consent.js": "3225a9af07b92884ac6a5ef34ee3402d9016249de3256843ee503c8110f89a23",
+  "modulos/consent.js": "1e39fa95f5ef65f7adf4e35219ee628008f9d309d1bf9a26d8001761ba6e26f6",
   "modulos/gateway-meta.js": "62ce23da6bc5bd7061906a72409c74a54f3197771eab5642d35d8ac1834c1f14",
   "modulos/lead-adapter.js": "ffc6dc162af85f1a489cd6d3a22ac26b2770ee001edba383954dffb7f5e25099",
   "modulos/lead-form.js": "a5a417dc6a1148930f26b248f5ee061ee4d5ab9640db57eeb2c7cecb44071a63",

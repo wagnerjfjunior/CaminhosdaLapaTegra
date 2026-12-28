@@ -1,0 +1,15 @@
+{
+  "_leia": "Fonte única de identidade, canal e medição. null = desligado. Depois de mudar: node scripts/aplicar-resf.mjs",
+  "sigla": "cdl", "nome": "Caminhos da Lapa", "dominio": "caminhosdalapategra.com.br", "whatsapp": "5511960779328",
+  "form": 46, "form_nota": "Form 46 é dividido com o MoreTegra. O site é reconhecido por form_placement = cdl_formulario ou cdl_whatsapp.",
+  "medicao": { "gtm": "GTM-P5PVR956", "ga4": "G-3LN8SFKYGW", "clarity": null, "gateway": null },
+  "privacidade": { "data": "28 de dezembro de 2026", "controlador": "Wagner J Fernandes Jr.", "creci": "297.586-F", "email": "wagnerjfjunior@gmail.com" },
+  "paginas": [
+    { "arquivo": "index.html", "rota": "/", "pagina": "cdl_home", "produto": "cdl_portfolio", "nome": "Caminhos da Lapa" },
+    { "arquivo": "jerivas/index.html", "rota": "/jerivas/", "pagina": "cdl_jerivas", "produto": "jerivas", "nome": "Caminhos da Lapa Jerivás" },
+    { "arquivo": "home-club/index.html", "rota": "/home-club/", "pagina": "cdl_home_club", "produto": "home-club", "nome": "Caminhos da Lapa Home Club" },
+    { "arquivo": "elo/index.html", "rota": "/elo/", "pagina": "cdl_elo", "produto": "elo", "nome": "Caminhos da Lapa ELO" },
+    { "arquivo": "eloduo/index.html", "rota": "/eloduo/", "pagina": "cdl_elo_duo", "produto": "elo-duo", "nome": "Caminhos da Lapa ELO DUO" },
+    { "arquivo": "reserva/index.html", "rota": "/reserva/", "pagina": "cdl_reserva", "produto": "reserva", "nome": "Caminhos da Lapa Reserva" }
+  ]
+}

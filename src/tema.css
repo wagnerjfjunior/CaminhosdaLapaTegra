@@ -1,0 +1,11 @@
+/* Tema do Caminhos da Lapa para as partes do RESF. */
+:root{--rs-fundo:#fff;--rs-texto:#171813;--rs-linha:#d9d2c4;--rs-foco:#171813}
+.form .rs-fs>*{min-width:0}.form .rs-tel{gap:12px}.form .rs-tel>div{display:grid;gap:6px;font-weight:800;font-size:.9rem}
+.form .rs-tel input,.form .rs-tel select{width:100%;box-sizing:border-box;min-height:50px;border:1px solid #c8c0b2;border-radius:12px;padding:0 13px;font:inherit}
+.form .field input,.form .field select{width:100%;box-sizing:border-box;min-width:0}.form .form-msg.err{color:#9b1c12}.submit:disabled{opacity:.6}
+.rs-rodape a{color:inherit}html.cdl-wag-open .quick{display:none}
+.rs-pagina{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f2ea;color:#171813;margin:0;line-height:1.6;font-size:17px}
+.rs-pagina .wrap{width:min(calc(100% - 32px),860px);margin:auto}.rs-pagina main{padding:40px 0 60px}.rs-pagina header,.rs-pagina footer{background:#171813;color:#fff;padding:18px 0;font-size:15px}.rs-pagina header a{color:#fff;font-weight:900;text-decoration:none;font-size:18px}.rs-pagina footer a{color:#fff}
+.rs-pagina h1{font-size:clamp(28px,5vw,40px);line-height:1.15}.rs-pagina h2{font-size:21px;margin-top:32px}
+.rs-voltar{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#f2c744;color:#111;font-weight:900;text-decoration:none}
+.spec{min-width:0}.spec *{overflow-wrap:anywhere}

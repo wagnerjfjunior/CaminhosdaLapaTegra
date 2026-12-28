@@ -1,0 +1,21 @@
+name: RESF núcleo
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  resf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node resf/levar.mjs --conferir
+      - run: node scripts/aplicar-resf.mjs --conferir
+      - run: |
+          python -m pip install playwright==1.55.0
+          python tests/fluxo.py --chrome

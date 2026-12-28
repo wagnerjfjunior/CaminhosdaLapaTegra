@@ -1,0 +1,94 @@
+<article class="rs-doc"><div class="wrap">
+<h1>Política de Privacidade</h1>
+<p class="note">{{DOMINIO}} · Última atualização: {{DATA}}</p>
+
+<h2>1. Quem somos</h2>
+<p>Esta política explica como o site <strong>{{HOST}}</strong> trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+<p>O controlador dos dados e o canal de contato estão identificados na seção 14, ao final.</p>
+
+<h2>2. Quais dados tratamos e para quê</h2>
+<div class="rs-rola"><table>
+<thead><tr><th>Situação</th><th>Dados</th><th>Finalidade</th></tr></thead>
+<tbody>
+<tr><td>Você preenche o formulário de contato</td><td>Nome, e-mail, telefone<!--RENDA-->, faixa de renda familiar (você pode marcar “Não informar”)<!--/RENDA--> e empreendimento ou página de interesse</td><td>Atender ao seu pedido e dar retorno comercial</td></tr>
+<tr><td>Você envia um formulário, inclusive antes de abrir o WhatsApp</td><td>Motivo do contato e formulário utilizado e, conforme suas escolhas de cookies, dados da visita, da campanha e do envio descritos na seção 3</td><td>Identificar quais canais e campanhas geraram pedidos de contato</td></tr>
+<tr><td>Você clica no WhatsApp</td><td>O fato do clique (sem o conteúdo da conversa)</td><td>Medir quais canais de contato funcionam</td></tr>
+<tr><td>Você navega no site</td><td>Páginas visitadas, dispositivo, navegador, endereço IP, origem do acesso</td><td>Segurança, análise de desempenho e medição de anúncios (conforme seu consentimento)</td></tr>
+<tr><td>Você autoriza a medição de anúncios com e-mail e telefone nas preferências de privacidade</td><td>E-mail e telefone transformados em código (hash SHA-256)</td><td><!--SEM-META-->Medir resultados de anúncios no Google</td><!--/META--><!--META-->Medir resultados de anúncios no Google e na Meta</td><!--/META--></tr>
+</tbody></table></div>
+<p>O <strong>nome nunca é enviado</strong> ao Google<!--META--> nem à Meta<!--/META-->. O e-mail e o telefone só são enviados como hash, e só se você marcar a opção específica de medição de anúncios.</p>
+
+<h2>3. Cookies e tecnologias semelhantes</h2>
+<p>No primeiro acesso, um banner pede sua escolha. Você pode aceitar tudo, recusar tudo ou personalizar. O formulário de contato funciona mesmo se você recusar os cookies não essenciais.</p>
+<p><strong>Essenciais.</strong> Guardam a sua escolha de privacidade neste navegador, por até 365 dias, e permitem o funcionamento do site. Não dependem de consentimento.</p>
+<p><strong>Análise e desempenho.</strong> Google Analytics 4 e Microsoft Clarity, para entender como o site é usado. Só com o seu consentimento.</p>
+<p><strong>Publicidade e marketing.</strong> Sinais de consentimento de publicidade do Google (por meio do Google Tag Manager) e medição de anúncios. Só com o seu consentimento. <!--SEM-META-->Inclui remarketing: mostrar anúncios nossos, no Google, a quem visitou o site. Para isso usamos a tag do Google Ads. Este site não usa o Pixel da Meta.<!--/META--><!--META-->Inclui remarketing: mostrar anúncios nossos, no Google, no Facebook e no Instagram, a quem visitou o site. Para isso usamos a tag do Google Ads e o Pixel da Meta.<!--/META--> Se você estiver conectado à sua conta Google e tiver ativado a personalização de anúncios, o Google pode associar sua visita a essa conta. Você pode ver e apagar esses dados em Minha Atividade, no site do Google (myactivity.google.com).</p>
+<!--MAPA--><p><strong>Mapas.</strong> As páginas de empreendimentos mostram um mapa do Google Maps. Ao exibi-lo, seu navegador se conecta ao Google, que recebe dados técnicos como o endereço IP.</p><!--/MAPA-->
+<p><strong>Página do pedido.</strong> Ao enviar um formulário, informamos ao atendimento em qual página do site ele foi preenchido, sem parâmetros do endereço. Isso faz parte do seu pedido e não depende dos cookies opcionais.</p>
+<p><strong>Origem do contato.</strong> Com a sua autorização para análise, podemos associar ao pedido o site de origem, a página de entrada, informações da campanha e identificadores da visita e do envio. Com a autorização para publicidade, podemos associar identificadores de cliques em anúncios e de cookies publicitários.</p>
+<p><strong>Resultado dos anúncios.</strong> Se você chegou por um anúncio do Google e autorizou publicidade, podemos informar ao Google Ads que o contato avançou para visita agendada ou compra. Enviamos o identificador do clique, a etapa, a data e hora e um número interno do pedido. Não enviamos seu nome, e-mail, telefone nem o valor do imóvel nesse aviso. Isso vale para contatos feitos a partir da publicação deste texto.</p>
+<p>Com essas autorizações, guardamos na aba a primeira e a última chegada e a última chegada por um link externo ou campanha. Se você retirar uma autorização, apagamos da aba os dados daquela categoria; o que já foi enviado ao atendimento segue o prazo da seção 8. Se você voltar digitando o endereço, o contato pode continuar associado à campanha anterior. Se não houver uma origem identificada, o pedido de contato segue normalmente.</p>
+<p>Você pode mudar ou revogar a escolha a qualquer momento pelo botão <strong>Gerenciar cookies</strong>, no rodapé de cada página. Também pode apagar os dados do site nas configurações do navegador.</p>
+<p><button class="rs-link" type="button" data-{{l}}-open-prefs>Abrir preferências de cookies</button></p>
+
+<h2>4. Medição de anúncios com e-mail e telefone (hash)</h2>
+<p>Se você escolher “Aceitar todos” no banner de privacidade, ou marcar a opção de medição com e-mail e telefone em “Personalizar preferências” (com análise e publicidade habilitadas), autoriza o uso desses dados para medir anúncios. Somente após o envio confirmado do formulário, e se a autorização continuar válida:</p>
+<ul>
+<li>seu e-mail e telefone são padronizados e convertidos no seu próprio navegador em um código SHA-256 (hash);</li>
+<!--SEM-META--><li>apenas esse código é enviado ao Google, para que ele associe sua conversão a um anúncio visto por você;</li><!--/META--><!--META--><li>apenas esse código é enviado ao Google e à Meta, para que eles associem sua conversão a um anúncio visto por você;</li><!--/META-->
+<li>o e-mail e o telefone em texto legível não são enviados por esse caminho.</li>
+</ul>
+<p>As opções não essenciais começam desmarcadas antes da sua escolha. “Aceitar todos” autoriza todas elas; “Recusar todos” mantém apenas as essenciais. Você pode aceitar análise e publicidade sem autorizar a medição com e-mail e telefone em “Personalizar preferências”. Nenhuma dessas escolhas impede o atendimento.</p>
+<p>Hash não é anonimização: <!--SEM-META-->o Google pode comparar o código com os dados que já tem sobre você.<!--/META--><!--META-->o Google e a Meta podem comparar o código com os dados que já têm sobre você.<!--/META--> Por isso pedimos consentimento específico.<!--META--> O aceite dado sob versões anteriores do aviso, que citavam apenas o Google, não vale para este uso.<!--/META--></p>
+
+<!--META--><h2>4.1 Servidor de medição próprio</h2>
+<p>Para medir anúncios da Meta usamos também um servidor próprio (endereço t.{{DOMINIO}}), hospedado na Cloudflare. Com o seu consentimento de publicidade, ele recebe do seu navegador eventos como visualização de página, visualização de empreendimento, pedido de WhatsApp e envio de formulário, e os repassa à Meta (API de Conversões).</p>
+<p>O que é enviado: o tipo de evento, um identificador, a data e hora, o endereço da página <strong>sem parâmetros de URL</strong>, identificadores de navegador da Meta (_fbp e _fbc), o endereço IP e o agente de usuário e, quando você autorizou, o hash do e-mail e do telefone. Nunca enviamos nome,<!--RENDA--> renda,<!--/RENDA--> CPF ou o texto que você digitou.</p>
+<p>Endereço IP, agente de usuário, _fbp, _fbc e os hashes ficam guardados apenas criptografados, até a entrega à Meta ou, no máximo, 24 horas. Os dados do evento (tipo, data e hora, página, identificador e referência do consentimento) ficam 30 dias.</p>
+
+<!--/META--><h2>5. Bases legais</h2>
+<p>Consentimento (art. 7º, I, da LGPD) para cookies de análise e publicidade, para associar a origem da visita e os identificadores de medição ao seu pedido de contato enviado à Green Sales, para informar ao Google Ads o avanço desse contato e para o compartilhamento de hash de e-mail e telefone; procedimentos preliminares e execução de pedido seu (art. 7º, V) para atender ao formulário, o que inclui enviar seus dados de contato à Green Sales mesmo que você recuse os cookies opcionais; legítimo interesse (art. 7º, IX) para segurança e funcionamento essencial do site.</p>
+
+<h2>6. Com quem compartilhamos</h2>
+<ul>
+<li><strong>Green Sales</strong> (sistema de atendimento comercial): nome, e-mail, telefone e as demais respostas do formulário. Também pode receber os dados de origem e de medição descritos na seção 3, conforme as suas escolhas.</li>
+<li><strong>Incorporadora do empreendimento de seu interesse</strong>: dados do atendimento, na medida necessária para dar andamento à sua visita ou compra.</li>
+<li><strong>Google</strong> (Analytics, Tag Manager, Ads): dados de navegação e, com consentimento, hash de e-mail e telefone e o avanço do contato descrito na seção 3.</li>
+<li><strong>Microsoft</strong> (Clarity): dados de navegação para análise de uso, com consentimento.</li>
+<!--SEM-META--><li><strong>Vercel</strong>: hospedagem do site.</li><!--/META--><!--META--><li><strong>Meta</strong>: dados de navegação, identificadores, IP, agente de usuário e, com consentimento, hash de e-mail e telefone.</li>
+<li><strong>Vercel e Cloudflare</strong>: hospedagem do site e do servidor de medição.</li><!--/META-->
+</ul>
+<p>Políticas dessas empresas (endereços para consulta): Google, policies.google.com/privacy ·<!--META--> Meta, facebook.com/privacy/policy ·<!--/META--> Microsoft, privacy.microsoft.com/privacystatement · Vercel, vercel.com/legal/privacy-policy.</p>
+
+<h2>7. Transferência internacional</h2>
+<p><!--SEM-META-->Google, Microsoft e Vercel podem tratar<!--/META--><!--META-->Google, Meta, Microsoft, Vercel e Cloudflare podem tratar<!--/META--> dados fora do Brasil. Para saber quais garantias se aplicam a cada fornecedor, escreva para <strong>{{EMAIL}}</strong>.</p>
+
+<h2>8. Por quanto tempo guardamos</h2>
+<ul>
+<li>Sua escolha de privacidade: até 365 dias no seu navegador, ou até você revogar.</li>
+<li>Hash de e-mail e telefone guardado temporariamente no navegador até concluir o envio do formulário: no máximo 60 segundos; é apagado após o uso.</li>
+<li>Origem da visita guardada na aba: com a sua autorização, por até 24 horas a partir da primeira chegada registrada. Novas visitas nessa janela não renovam o prazo. Os dados já enviados ao atendimento seguem o prazo dos dados do formulário.</li>
+<li>Dados do formulário: pelo tempo necessário ao atendimento e ao cumprimento de obrigações legais ou regulatórias; depois, são eliminados ou anonimizados.</li>
+<li>Cookies de terceiros: conforme as políticas de cada empresa.</li>
+</ul>
+
+<h2>9. Seus direitos</h2>
+<p>Você pode, a qualquer momento, pedir: confirmação de que tratamos seus dados; acesso; correção; anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei; eliminação dos dados tratados com o seu consentimento, salvo as exceções legais; portabilidade; informações sobre com quem compartilhamos; informação sobre a possibilidade de não consentir e suas consequências; e revogação do consentimento (art. 18 da LGPD). Escreva para <strong>{{EMAIL}}</strong>. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+<p>Revogar o consentimento não afeta o uso feito antes da revogação. Ao desmarcar a opção de medição de anúncios em Gerenciar cookies ou recusar cookies, o site deixa de enviar novos dados. O que já foi enviado a terceiros segue as políticas deles; para pedir a eliminação dos seus dados em nosso poder, use o e-mail acima.</p>
+
+<h2>10. Segurança</h2>
+<p>Adotamos medidas técnicas para proteger os dados, como conexão HTTPS e envio de e-mail e telefone apenas em hash para publicidade. Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente de segurança que possa acarretar risco ou dano relevante a você, comunicaremos você e a Autoridade Nacional de Proteção de Dados (ANPD), conforme o art. 48 da LGPD.</p>
+
+<h2>11. Crianças e adolescentes</h2>
+<p>O site é voltado a adultos interessados em imóveis.</p>
+
+<h2>12. Mudanças nesta política</h2>
+<p>Quando houver mudança relevante, atualizaremos esta página e a data acima e, se necessário, pediremos nova escolha no banner.</p>
+
+<h2>13. Aviso sobre a incorporadora</h2>
+<p>Este site é de corretores de imóveis e não tem vínculo de propriedade com a incorporadora. Se o seu pedido envolver dados que a incorporadora do empreendimento trata como controladora, você também pode usar o canal dela.</p>
+
+<h2>14. Controlador dos dados e contato</h2>
+<p>Controlador dos dados: <strong>{{CONTROLADOR}}</strong>, corretor de imóveis, CRECI-SP {{CRECI}}, São Paulo/SP.</p>
+<p>Canal para exercer seus direitos e falar sobre privacidade (encarregado): <strong>{{EMAIL}}</strong>.</p>
+</div></article>

@@ -1,0 +1,44 @@
+/* RESF · partes de HTML comuns: aviso de cookies, cadastro antes do WhatsApp, campos do formulário, obrigado, política e CSS.
+ * O texto do aviso e da política é um só para todos os sites. Mudança aqui exige aprovação do Wagner. */
+import fs from "node:fs";
+const aqui = f => fs.readFileSync(new URL(f, import.meta.url), "utf8");
+export const x = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const PAISES = JSON.parse(aqui("./paises.json"));
+export const MOTIVOS = [["disponibilidade", "verificar a disponibilidade", "Verificar a disponibilidade"], ["valores", "conhecer valores e condições de pagamento", "Conhecer valores e condições de pagamento"], ["visita", "agendar uma visita", "Agendar uma visita"], ["plantas", "receber plantas e tabela de preços", "Receber plantas e tabela de preços"], ["duvida", "tirar uma dúvida", "Tirar uma dúvida"]];
+export const MSGS = { name: "Informe seu nome.", project: "Escolha o empreendimento ou “Ainda não decidi”.", email: "Informe um e-mail válido.", renda: "Escolha a faixa de renda. Se preferir, marque “Não informar”.", phoneBr: "Informe um telefone brasileiro válido, com DDD, ou selecione o país correto.", phoneOther: "Informe o número internacional completo, com + ou 00 e o código do país.", phoneCountry: "Informe um telefone válido para o país selecionado.", sending: "Enviando…", ok: "Recebemos o seu cadastro. Um corretor fala com você em breve.", unconfirmed: "O envio foi feito, mas ainda não conseguimos confirmar o recebimento. Para não duplicar seu cadastro, não vamos reenviar.", err: "Não foi possível enviar. Tente de novo.", errNet: "Não conseguimos confirmar o envio pela sua conexão. Tente de novo.", timeout: "O envio demorou além do esperado. Tente de novo.", fallback: "O envio não está habilitado neste endereço. Nada foi enviado." };
+export const configWaGate = (motivos = MOTIVOS) => ({ title: "Fale com um corretor sobre {page} direto no WhatsApp", reasons: motivos, msgReason: "Escolha o motivo do contato.", off: "O cadastro não está habilitado neste endereço. Nada foi enviado e o WhatsApp não foi aberto.", opening: "Solicitação recebida. Estamos abrindo o WhatsApp.", opened: "Abrimos o WhatsApp em outra aba.", blocked: "Solicitação recebida. Abrindo o WhatsApp.", again: "Solicitação recebida. Toque para abrir o WhatsApp.", going: "Abrindo o WhatsApp.", button: "Abrir WhatsApp", okManual: "Recebemos o seu cadastro. Toque no botão para continuar no WhatsApp." });
+export const opcoesPais = () => PAISES.map(([iso, ddi, n]) => `<option value="${iso}">${n}${ddi ? ` (+${ddi})` : ""}</option>`).join("");
+const opcoesRenda = r => `<option value="">Selecione sua renda</option>${r.map(o => `<option>${x(o)}</option>`).join("")}`;
+
+export function aviso({ sigla: l, meta, politica }) {
+  const GM = meta ? "o Google e a Meta" : "o Google", GML = meta ? "Google, Meta e Green Sales" : "Google e Green Sales";
+  return `<aside class="rs-consent" data-${l}-consent role="region" aria-label="Privacidade e cookies" hidden><strong>Privacidade e cookies</strong><p>Usamos cookies para melhorar sua navegação e apresentar anúncios de imóveis mais relevantes. Com sua autorização, a origem da visita e identificadores de medição acompanham seu contato na Green Sales. Ao aceitar todos, você também autoriza o compartilhamento do seu e-mail e telefone, quando fornecidos, de forma protegida e segura com ${GM} para medir os resultados dos anúncios. Recuse ou personalize a qualquer momento. <a href="${politica}" target="_blank" rel="noopener">Política de Privacidade</a></p>${meta ? `<p data-${l}-origin-news hidden><strong>Novidade:</strong> agora também medimos anúncios com a Meta (Facebook e Instagram). Isso só vale depois que você confirmar ou ajustar sua escolha.</p>` : ""}
+<div class="rs-c-btns"><button type="button" data-${l}-accept>Aceitar todos</button><button type="button" data-${l}-reject>Recusar todos</button><button type="button" data-${l}-custom aria-expanded="false">Personalizar preferências</button></div>
+<div class="rs-c-opts" data-${l}-options hidden><label><input type="checkbox" checked disabled> Cookies essenciais: necessários ao funcionamento do site.</label><label><input type="checkbox" data-${l}-analytics> Análise: desempenho, navegação e origem dos contatos (Google Analytics 4, Microsoft Clarity e Green Sales).</label><label><input type="checkbox" data-${l}-marketing> Publicidade e marketing: atribuição, medição publicitária, remarketing e cliques em anúncios associados ao contato (${GML}).</label><label><input type="checkbox" data-${l}-upd> Medição de anúncios com meu e-mail e telefone, protegidos e compartilhados com ${GM} (requer análise e publicidade).</label><button type="button" data-${l}-save>Salvar preferências</button><p class="rs-nota">Suas preferências ficam neste navegador por até 365 dias, salvo revogação. O formulário de contato funciona mesmo sem cookies não essenciais.</p></div>
+<p data-${l}-storage-warning hidden role="status">O navegador bloqueou o armazenamento. Esta preferência vale apenas até você sair desta página.</p></aside>`;
+}
+export const gerenciar = l => `<button class="rs-manage" type="button" data-${l}-manage hidden>Gerenciar cookies</button>`;
+
+export function waGate({ sigla: l, politica, rendas = [], motivos = MOTIVOS }) {
+  return `<template id="${l}-wag-tpl"><div class="${l}-wag rs-wag" role="dialog" aria-modal="true" aria-labelledby="${l}-wag-t" hidden><div class="${l}-wag-box rs-wag-box"><button type="button" class="rs-wag-x" data-wag-close aria-label="Fechar">&times;</button>
+<h2 id="${l}-wag-t" data-wag-title></h2><p class="rs-wag-lead">Preencha seus dados para continuar. Assim o corretor já sabe quem está chamando.</p>
+<form id="${l}-wag-form" data-clarity-mask="true" novalidate method="post" action="about:blank" onsubmit="return false">
+<label for="${l}-wag-nome">Nome</label><input id="${l}-wag-nome" name="nome" autocomplete="name" placeholder="Seu nome" required>
+<label for="${l}-wag-email">E-mail</label><input id="${l}-wag-email" name="email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+<div class="rs-tel"><div><label for="${l}-wag-pais">País</label><select id="${l}-wag-pais" name="pais" autocomplete="country">${opcoesPais()}</select></div><div><label for="${l}-wag-tel">Telefone com DDD</label><input id="${l}-wag-tel" name="telefone_display" type="tel" inputmode="tel" autocomplete="tel-national" required></div></div>
+${rendas.length ? `<label for="${l}-wag-renda">Renda familiar mensal</label><select id="${l}-wag-renda" name="renda" required>${opcoesRenda(rendas)}</select>\n` : ""}<label for="${l}-wag-motivo">Quero</label><select id="${l}-wag-motivo" name="motivo" required><option value="">Escolha o motivo do contato</option>${motivos.map(m => `<option value="${m[0]}">${m[2]}</option>`).join("")}</select>
+<div class="rs-mel" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="rs-nota"><a href="${politica}" target="_blank" rel="noopener">Política de Privacidade</a></p><button class="rs-wag-go" type="submit">Continuar no WhatsApp</button><div class="form-msg" role="status" aria-live="polite" data-wag-msg></div><button class="rs-wag-go" type="button" data-wag-manual hidden>Abrir WhatsApp</button></form></div></div></template>`;
+}
+export const obrigado = (l, voltar = "/", rotulo = "Voltar ao início") => `<section class="rs-obrigado" data-${l}-thanks><div class="wrap"><h1>Obrigado pelo contato</h1><div class="thanks-pt"><p data-thanks-ok hidden>Recebemos o seu cadastro. Um corretor fala com você em breve, pelo telefone, WhatsApp ou e-mail informado.</p><p data-thanks-neutral>Esta é a página de confirmação de cadastro. Se você acabou de enviar o formulário, um corretor falará com você. Caso contrário, volte ao início.</p></div><p><a class="rs-voltar" href="${voltar}">${rotulo}</a></p></div></section>`;
+
+/* flags: { META, RENDA, MAPA }. Blocos <!--X-->…<!--/X--> e <!--SEM-X-->…<!--/X-->. */
+export function politica({ sigla, dominio, host, data, controlador, creci, email, flags = {} }) {
+  let t = aqui("./politica-privacidade.tpl");
+  for (const f of ["META", "RENDA", "MAPA"]) t = t.replace(new RegExp(`<!--(SEM-)?${f}-->([\\s\\S]*?)<!--/${f}-->`, "g"), (_, sem, c) => !!sem === !flags[f] ? c : "");
+  t = t.replaceAll("{{l}}", sigla).replaceAll("{{HOST}}", host || "www." + dominio).replaceAll("{{DOMINIO}}", dominio).replaceAll("{{DATA}}", data).replaceAll("{{CONTROLADOR}}", x(controlador)).replaceAll("{{CRECI}}", x(creci)).replaceAll("{{EMAIL}}", x(email));
+  const falta = t.match(/\{\{\w+\}\}|<!--\/?[A-Z-]+-->/); if (falta) throw new Error("RESF política: sobrou " + falta[0]);
+  return t;
+}
+/* O tema do site define --rs-*; sem isso valem os neutros. */
+export const css = l => aqui("./resf-partes.css").replaceAll("{{l}}", l);

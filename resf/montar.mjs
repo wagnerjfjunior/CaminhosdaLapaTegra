@@ -1,0 +1,37 @@
+/* RESF · núcleo de runtime. Fonte única dos módulos de consentimento, medição, origem, formulário e WhatsApp.
+ * O site só entrega configuração: nada de cópia editada à mão. Uso no build do site:
+ *   import { montar } from "./resf/montar.mjs";  const { js, hash } = montar({ sigla, nome, dominio, form, config, extras });
+ * extras: caminhos de scripts próprios do site (galeria, filtro), somados no fim. */
+import fs from "node:fs";
+import crypto from "node:crypto";
+
+export const ORDEM = ["consent", "resf-upd", "upd-bridge", "gateway-meta", "lead-marker", "measurement", "attribution", "phone-resf-v1", "lead-adapter", "lead-form", "lead-thanks", "wa-gate"];
+const PASTA = new URL("./modulos/", import.meta.url);
+
+export function validar({ sigla, nome, dominio, form, config: c = {} }) {
+  const e = [];
+  if (!/^[a-z]{2,4}$/.test(sigla || "")) e.push("sigla: 2 a 4 letras minúsculas");
+  if (!nome) e.push("nome");
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dominio || "") || /^www\./.test(dominio || "")) e.push("dominio sem www");
+  if (!/^\d{1,4}$/.test(String(form || ""))) e.push("form: número do formulário da Greenn");
+  if (!Array.isArray(c.hosts) || !c.hosts.length) e.push("config.hosts");
+  if (c.gtmId && !/^GTM-[A-Z0-9]+$/.test(c.gtmId)) e.push("config.gtmId");
+  if (c.gtmId && !/^G-[A-Z0-9]{6,12}$/.test(c.ga4Id || "")) e.push("config.ga4Id é obrigatório com GTM");
+  if (!Array.isArray(c.ids) || !c.ids.length) e.push("config.ids: sem lista de páginas nenhuma conversão é aceita");
+  const nomes = (c.ids || []).map(i => i[0] + "|" + i[2]);
+  if (new Set(nomes).size !== nomes.length) e.push("config.ids: duas páginas com o mesmo nome");
+  if (!c.projects || !Object.keys(c.projects).length) e.push("config.projects");
+  if (e.length) throw new Error("RESF runtime: configuração inválida → " + e.join("; "));
+}
+export const trocar = (txt, s) => txt.replaceAll("{{DOMINIO_RE}}", s.dominio.replaceAll(".", "\\.")).replaceAll("{{DOMINIO}}", s.dominio)
+  .replaceAll("{{NOME}}", s.nome).replaceAll("{{U}}", s.sigla.toUpperCase()).replaceAll("{{l}}", s.sigla).replaceAll("{{N}}", String(s.form));
+
+export function montar(s) {
+  validar(s);
+  const base = ORDEM.map(m => trocar(fs.readFileSync(new URL(m + ".js", PASTA), "utf8"), s));
+  const extras = (s.extras || []).map(f => fs.readFileSync(f, "utf8"));
+  const js = `window.${s.sigla.toUpperCase()}_CONFIG=${JSON.stringify(s.config)};\n` + [...base, ...extras].join("\n")
+    .replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, "").replace(/^\s*\/\/.*$/gm, "").replace(/^\s+/gm, "").replace(/\n{2,}/g, "\n");
+  const sobra = js.match(/\{\{\w+\}\}/); if (sobra) throw new Error("RESF runtime: marcador sem valor " + sobra[0]);
+  return { js, hash: crypto.createHash("sha1").update(js).digest("hex").slice(0, 8) };
+}

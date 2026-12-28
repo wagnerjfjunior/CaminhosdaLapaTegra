@@ -1,0 +1,26 @@
+{
+ "origem": "wagnerjfjunior/Blogs-sites-portais-seo",
+ "commit": "181c15c7e7e6cd6a932cefa94ecab532a9159b75",
+ "arquivos": {
+  "levar.mjs": "a0eb7326c6c7fc3da70ea514f87c9b8b2c4486cc3810f84107e2e82da7bd79cd",
+  "modulos/attribution.js": "a839befe4be86355908c2cd952c04084320275e95a9dda99581b17e6c97c2248",
+  "modulos/consent.js": "11a9b511f37bbd7a362fb3ca876190b4ed10a71b75fc8843add2ab253272967b",
+  "modulos/gateway-meta.js": "270234bc59d89dc43e614e7bf87b24942315e6396903fe7b1b9305cf082a3f68",
+  "modulos/lead-adapter.js": "ffc6dc162af85f1a489cd6d3a22ac26b2770ee001edba383954dffb7f5e25099",
+  "modulos/lead-form.js": "a5a417dc6a1148930f26b248f5ee061ee4d5ab9640db57eeb2c7cecb44071a63",
+  "modulos/lead-marker.js": "9661591c00c3ef4e475d41c6d6df20befe1c13bf03e5bdfa7f329e5084625e03",
+  "modulos/lead-thanks.js": "0849dec71b6532143253a16ca9a4ae39c79153e65e4256e94020bc2f52806511",
+  "modulos/measurement.js": "26ac64d4cce2009142ed94954e565ff7b46bc7bdde0d95194f7a87bf94bbcc22",
+  "modulos/phone-resf-v1.js": "1415d37e86952870b400a16b22916a531ed994f2d699a8e6097518872f4470aa",
+  "modulos/resf-upd.js": "90e5725bff20071eb2333cfa669868393c9edda1f058ed555972125a94f22f37",
+  "modulos/upd-bridge.js": "e58bdd8262e42ab6283bc13af6710b488b7c8d6c6375f117c26ed98958760cab",
+  "modulos/wa-gate.js": "6a616c100aba5299d307caa0470b7fc378b388b9996e89022f5edbdf7ef065cb",
+  "montar.mjs": "4d384a1d67869d1180c416f9afd85ac116261df2178795490d6ada3ebd887191",
+  "paises.json": "d67cba74237be3b4816cd85854fbb67c36f3237bcda2769555708db91124dca9",
+  "partes.mjs": "bb764843b8536d2fd67dbb15d3634c2414780cb6cd14f82c9e09038f107f204d",
+  "politica-privacidade.tpl": "7017078e2b50d3429c86940bc1561fd1eec86fed93a021a77509caa7de63916f",
+  "resf-partes.css": "d184cbf97d723c881257f4d1cea4da77ecc52dcec3afd2752abb1f1875fec5d2",
+  "validar-nomes.mjs": "fe9fcad599541359e9fee7211bababb33017007a4145651dd105b43f778e1af0",
+  "resf-web-vitals.js": "3f5d751ef93141fa489c494c7d9fb2f4e116d531176b13561695f2591c404290"
+ }
+}

@@ -1,0 +1,26 @@
+.rs-consent{box-sizing:border-box;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;max-width:480px;margin:0 auto;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--rs-fundo,#fff);color:var(--rs-texto,#1c1c1a);border:1px solid var(--rs-linha,#c9c5bb);border-radius:14px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.5;text-align:left}
+.rs-consent[hidden],.rs-consent [hidden],.rs-manage[hidden],.rs-wag[hidden],.rs-wag-go[hidden]{display:none!important}
+.rs-consent strong{font-size:16px;color:inherit}.rs-consent p{margin:6px 0 12px;color:inherit;font-size:inherit}.rs-consent a,.rs-wag a{color:inherit;text-decoration:underline}
+.rs-c-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rs-c-btns button:last-child{grid-column:1/-1}
+.rs-consent button{min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid currentColor;background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:14px;line-height:1.3;cursor:pointer;white-space:normal}
+.rs-c-opts{margin-top:12px;border-top:1px solid var(--rs-linha,#c9c5bb);padding-top:10px}.rs-c-opts label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;color:inherit;font-weight:400}.rs-c-opts input{width:19px;height:19px;flex:none}
+.rs-consent button:focus-visible,.rs-manage:focus-visible,.rs-wag :focus-visible{outline:3px solid var(--rs-foco,#1c1c1a);outline-offset:2px}
+.rs-manage{margin-top:10px;min-height:44px;padding:9px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:600 13px system-ui;cursor:pointer}
+@media(min-width:700px){.rs-consent{left:auto;right:20px;margin:0;width:480px}}
+html.{{l}}-wag-open{overflow:hidden}
+.rs-wag{box-sizing:border-box;position:fixed;inset:0;z-index:2147483000;display:flex;padding:12px;background:rgba(18,20,18,.65);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.rs-wag *{box-sizing:border-box}.rs-wag-box{position:relative;width:100%;max-width:440px;margin:auto;outline:0;background:var(--rs-fundo,#fff);color:var(--rs-texto,#1c1c1a);border-radius:16px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left}
+.rs-wag-box h2{margin:0 36px 6px 0;font-size:20px;line-height:1.25;color:inherit}.rs-wag-lead{margin:0 0 12px;font-size:15px;color:inherit}
+.rs-wag-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:27px;line-height:1;cursor:pointer;color:inherit}
+.rs-wag form{display:grid;gap:8px}.rs-wag label{display:block;font-size:14px;font-weight:600;color:inherit;margin-bottom:-4px}
+.rs-wag input,.rs-wag select{width:100%;max-width:100%;padding:11px;border:1px solid #85807a;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#1c1c1a;min-height:44px}
+.rs-tel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}.rs-tel>div{display:grid;gap:4px;min-width:0}
+@media(max-width:480px){.rs-tel{grid-template-columns:minmax(0,1fr)}}
+.rs-wag-go,.{{l}}-wag-go{display:block;width:100%;min-height:48px;border:0;border-radius:10px;padding:12px;background:#0b7a3b;color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1.3;text-align:center;cursor:pointer}.rs-wag-go:hover,.{{l}}-wag-go:hover{background:#096330}.{{l}}-wag-go[hidden]{display:none}.rs-wag-go:disabled{opacity:.6}
+.{{l}}-wag-status{margin:18px 0;font-weight:600}
+.rs-mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.rs-nota{font-size:13px;margin:0}
+.form-msg:empty{display:none}.form-msg{font-weight:700}.rs-wag .form-msg.err{color:#9b1c12}
+[aria-invalid=true]{border-color:#c0261a!important;box-shadow:0 0 0 1px #c0261a}
+.rs-fs{border:0;margin:0;padding:0;min-width:0;display:contents}
+.rs-link{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;font-weight:700;padding:10px 0;cursor:pointer}
+.rs-doc table{width:100%;border-collapse:collapse}.rs-doc .rs-rola{overflow-x:auto}.rs-doc td,.rs-doc th{border:1px solid var(--rs-linha,#c9c5bb);padding:10px;vertical-align:top;text-align:left;min-width:150px}

@@ -385,6 +385,7 @@ var sent = Object.create(null);
 var pageDone = false;
 var thanks = /^\/obrigado\/?$/.test(w.location.pathname);
 var stageTimer;
+var stageRev = 0; // cada limpeza cancela também o cálculo de hash em andamento
 var queue = [];
 var waitTimer;
 var waitUntil = 0;
@@ -530,6 +531,7 @@ waitTimer = w.setTimeout(poll, FBP_POLL_MS);
 return true;
 }
 function clearStage() {
+stageRev++;
 if (stageTimer !== undefined) { w.clearTimeout(stageTimer); stageTimer = undefined; }
 try { w.sessionStorage.removeItem(STAGE_KEY); } catch (_) {}
 }
@@ -548,6 +550,7 @@ return out.em || out.ph ? out : null;
 }
 function stage(a) {
 clearStage();
+var rev = stageRev;
 if (!a || a.ack !== true || a.consentAtSubmit !== true || thanks || !updOk()) return Promise.resolve(false);
 var e = emailNorm(a.email), p = phoneNorm(a.phone);
 if (!e && !p) return Promise.resolve(false);
@@ -555,7 +558,7 @@ var deadline;
 var timeout = new Promise(function (resolve) { deadline = w.setTimeout(function () { resolve(null); }, HASH_BUDGET); });
 return Promise.race([Promise.all([sha256(e), sha256(p)]), timeout]).then(function (v) {
 w.clearTimeout(deadline);
-if (!v || !updOk()) return false;
+if (!v || rev !== stageRev || !updOk()) return false;
 var iat = Date.now(), o = { v: 1, iat: iat, exp: iat + TTL };
 if (v[0]) o.em = v[0];
 if (v[1]) o.ph = v[1];
@@ -563,7 +566,7 @@ if (!o.em && !o.ph) return false;
 try { w.sessionStorage.setItem(STAGE_KEY, JSON.stringify(o)); } catch (_) { return false; }
 stageTimer = w.setTimeout(clearStage, TTL);
 return true;
-}).catch(function () { w.clearTimeout(deadline); clearStage(); return false; });
+}).catch(function () { w.clearTimeout(deadline); if (rev === stageRev) clearStage(); return false; });
 }
 function lead(o) {
 var id = String(o.cdl_event_id || "");
@@ -607,7 +610,7 @@ else start();
 })(window, document);
 (function (w) {
 "use strict";
-var KEY = "cdl.lead.ack.v1", VERSION = 1, TTL = 10 * 60 * 1000, SKEW = 60 * 1000;
+var KEY = "cdl.lead.ack.v2", VERSION = 2, TTL = 10 * 60 * 1000, SKEW = 60 * 1000;
 var ID_RE = /^[a-z0-9_-]{1,64}$/, SLUG_RE = /^[a-z0-9-]{1,48}$/, NONCE_RE = /^[A-Za-z0-9_-]{8,64}$/;
 var LANGS = ["pt-BR", "zh-Hans"];
 var USED_KEY = "cdl.lead.ack.used.v1", USED_MAX = 50;
@@ -620,7 +623,8 @@ for (var j = 0; j < ids.length; j++) if (ids[j][1] === o.project && ids[j][1] !=
 }
 return false;
 }
-var KEYS = ["v", "n", "iat", "exp", "project", "page_identity", "product_identity", "lang"];
+var KEYS = ["v", "n", "iat", "exp", "project", "page_identity", "product_identity", "lang", "via"];
+var VIAS = ["form", "whatsapp"];
 function nonce() {
 try { if (w.crypto && w.crypto.randomUUID) return w.crypto.randomUUID(); } catch (e) {}
 return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
@@ -638,12 +642,13 @@ if (typeof o.page_identity !== "string" || !ID_RE.test(o.page_identity)) return 
 if (typeof o.product_identity !== "string" || !ID_RE.test(o.product_identity)) return false;
 if (LANGS.indexOf(o.lang) === -1) return false;
 if (o.n.length < 8 || Math.floor(o.iat) !== o.iat || Math.floor(o.exp) !== o.exp) return false;
+if (VIAS.indexOf(o.via) === -1) return false;
 return coherent(o);
 }
 function writeBound(snap) {
 var s = store(); if (!s || !snap) return false;
 var now = Date.now();
-var o = { v: VERSION, n: nonce(), iat: now, exp: now + TTL, project: String(snap.project || ""), page_identity: String(snap.page_identity || ""), product_identity: String(snap.product_identity || ""), lang: String(snap.lang || "") };
+var o = { v: VERSION, n: nonce(), iat: now, exp: now + TTL, project: String(snap.project || ""), page_identity: String(snap.page_identity || ""), product_identity: String(snap.product_identity || ""), lang: String(snap.lang || ""), via: String(snap.via || "form") };
 if (!valid(o, now)) return false;
 try { s.setItem(KEY, JSON.stringify(o)); return o.n; } catch (e) { return false; }
 }
@@ -685,7 +690,7 @@ var o; try { o = JSON.parse(raw); } catch (e) { return null; }
 if (!valid(o, Date.now())) return null;
 var r = register(s, o.n, o.exp, Date.now());
 if (r === "used") return null;
-var snap = Object.freeze({ project: o.project, page_identity: o.page_identity, product_identity: o.product_identity, lang: o.lang });
+var snap = Object.freeze({ project: o.project, page_identity: o.page_identity, product_identity: o.product_identity, lang: o.lang, via: o.via });
 if (r === "ok" && CONVERTIBLE) { CONVERTIBLE.add(snap); if (BINDINGS) BINDINGS.set(snap, o.n); }
 return snap;
 }
@@ -825,6 +830,7 @@ if (!okPair || !okProj) return false;
 w.__cdlLeadSuccessSent = true;
 var o = { project_name: proj(snap.project), page_identity: snap.page_identity, product_identity: snap.product_identity, lead_method: "green_form_46" };
 for (var k in FORM) o[k] = FORM[k];
+if (snap.via === "whatsapp") o.placement = "whatsapp_modal";
 var id = uuid();
 try { if (w.CDLUPD) w.CDLUPD.consume(w.CDLLeadMarker.bindingOf(snap), id); } catch (_) {}
 return emit("cdl_lead_success", "lead", o, id);
@@ -1494,7 +1500,7 @@ var slug = slugOf(a.getAttribute("data-project")), page = pageName(a);
 var de = d.documentElement.dataset || {};
 var snap = Object.freeze({
 project: slug, page_identity: String(de.cdlPageIdentity || "cdl_hub"), product_identity: String(de.cdlProductIdentity || "cdl_portfolio"),
-lang: d.documentElement.lang === "zh-Hans" ? "zh-Hans" : "pt-BR"
+lang: d.documentElement.lang === "zh-Hans" ? "zh-Hans" : "pt-BR", via: "whatsapp"
 });
 var url = waUrl(nome, reason, page);
 var updAtSubmit = !!(w.CDLConsent && w.CDLConsent.allowed("upd") && w.CDLUPD && w.CDLUPD.allowed()), updAtRevision = updRevision;

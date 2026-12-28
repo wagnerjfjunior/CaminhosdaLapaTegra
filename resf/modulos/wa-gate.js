@@ -170,7 +170,7 @@
       var de = d.documentElement.dataset || {};
       var snap = Object.freeze({
         project: slug, page_identity: String(de.{{l}}PageIdentity || "{{l}}_hub"), product_identity: String(de.{{l}}ProductIdentity || "{{l}}_portfolio"),
-        lang: d.documentElement.lang === "zh-Hans" ? "zh-Hans" : "pt-BR"
+        lang: d.documentElement.lang === "zh-Hans" ? "zh-Hans" : "pt-BR", via: "whatsapp"
       });
       var url = waUrl(nome, reason, page);
       var updAtSubmit = !!(w.{{U}}Consent && w.{{U}}Consent.allowed("upd") && w.{{U}}UPD && w.{{U}}UPD.allowed()), updAtRevision = updRevision;

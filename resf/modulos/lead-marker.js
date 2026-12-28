@@ -4,7 +4,7 @@
  * identidade da página de origem e idioma). Nunca vai para URL (sem l_, p_id ou query_params). */
 (function (w) {
   "use strict";
-  var KEY = "{{l}}.lead.ack.v1", VERSION = 1, TTL = 10 * 60 * 1000, SKEW = 60 * 1000;
+  var KEY = "{{l}}.lead.ack.v2", VERSION = 2, TTL = 10 * 60 * 1000, SKEW = 60 * 1000;
   var ID_RE = /^[a-z0-9_-]{1,64}$/, SLUG_RE = /^[a-z0-9-]{1,48}$/, NONCE_RE = /^[A-Za-z0-9_-]{8,64}$/;
   var LANGS = ["pt-BR", "zh-Hans"];
   var USED_KEY = "{{l}}.lead.ack.used.v1", USED_MAX = 50;
@@ -19,7 +19,8 @@
     }
     return false;
   }
-  var KEYS = ["v", "n", "iat", "exp", "project", "page_identity", "product_identity", "lang"];
+  var KEYS = ["v", "n", "iat", "exp", "project", "page_identity", "product_identity", "lang", "via"];
+  var VIAS = ["form", "whatsapp"];
 
   function nonce() {
     try { if (w.crypto && w.crypto.randomUUID) return w.crypto.randomUUID(); } catch (e) {}
@@ -38,13 +39,14 @@
     if (typeof o.product_identity !== "string" || !ID_RE.test(o.product_identity)) return false;
     if (LANGS.indexOf(o.lang) === -1) return false;
     if (o.n.length < 8 || Math.floor(o.iat) !== o.iat || Math.floor(o.exp) !== o.exp) return false;
+    if (VIAS.indexOf(o.via) === -1) return false;
     return coherent(o);
   }
-  // snap: { project, page_identity, product_identity, lang }. Retorna true se gravou.
+  // snap: { project, page_identity, product_identity, lang, via }. Retorna true se gravou.
   function writeBound(snap) {
     var s = store(); if (!s || !snap) return false;
     var now = Date.now();
-    var o = { v: VERSION, n: nonce(), iat: now, exp: now + TTL, project: String(snap.project || ""), page_identity: String(snap.page_identity || ""), product_identity: String(snap.product_identity || ""), lang: String(snap.lang || "") };
+    var o = { v: VERSION, n: nonce(), iat: now, exp: now + TTL, project: String(snap.project || ""), page_identity: String(snap.page_identity || ""), product_identity: String(snap.product_identity || ""), lang: String(snap.lang || ""), via: String(snap.via || "form") };
     if (!valid(o, now)) return false;
     try { s.setItem(KEY, JSON.stringify(o)); return o.n; } catch (e) { return false; }
   }
@@ -99,7 +101,7 @@
     if (!valid(o, Date.now())) return null;
     var r = register(s, o.n, o.exp, Date.now());
     if (r === "used") return null;
-    var snap = Object.freeze({ project: o.project, page_identity: o.page_identity, product_identity: o.product_identity, lang: o.lang });
+    var snap = Object.freeze({ project: o.project, page_identity: o.page_identity, product_identity: o.product_identity, lang: o.lang, via: o.via });
     if (r === "ok" && CONVERTIBLE) { CONVERTIBLE.add(snap); if (BINDINGS) BINDINGS.set(snap, o.n); }
     return snap;
   }

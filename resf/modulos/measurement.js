@@ -159,6 +159,7 @@
     w.__{{l}}LeadSuccessSent = true;
     var o = { project_name: proj(snap.project), page_identity: snap.page_identity, product_identity: snap.product_identity, lead_method: "green_form_{{N}}" };
     for (var k in FORM) o[k] = FORM[k];
+    if (snap.via === "whatsapp") o.placement = "whatsapp_modal";
     var id = uuid();
     try { if (w.{{U}}UPD) w.{{U}}UPD.consume(w.{{U}}LeadMarker.bindingOf(snap), id); } catch (_) {}
     return emit("{{l}}_lead_success", "lead", o, id);

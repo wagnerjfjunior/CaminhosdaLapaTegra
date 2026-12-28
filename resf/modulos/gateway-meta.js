@@ -26,6 +26,7 @@
   var pageDone = false;
   var thanks = /^\/obrigado\/?$/.test(w.location.pathname);
   var stageTimer;
+  var stageRev = 0; // cada limpeza cancela também o cálculo de hash em andamento
   var queue = [];
   var waitTimer;
   var waitUntil = 0;
@@ -181,6 +182,7 @@
   }
 
   function clearStage() {
+    stageRev++;
     if (stageTimer !== undefined) { w.clearTimeout(stageTimer); stageTimer = undefined; }
     try { w.sessionStorage.removeItem(STAGE_KEY); } catch (_) {}
   }
@@ -200,6 +202,7 @@
   // Chamado pelo formulário e pelo modal SÓ depois do ACK valido da Green, com o aceite especifico (upd) vigente no envio.
   function stage(a) {
     clearStage();
+    var rev = stageRev;
     if (!a || a.ack !== true || a.consentAtSubmit !== true || thanks || !updOk()) return Promise.resolve(false);
     var e = emailNorm(a.email), p = phoneNorm(a.phone);
     if (!e && !p) return Promise.resolve(false);
@@ -207,7 +210,7 @@
     var timeout = new Promise(function (resolve) { deadline = w.setTimeout(function () { resolve(null); }, HASH_BUDGET); });
     return Promise.race([Promise.all([sha256(e), sha256(p)]), timeout]).then(function (v) {
       w.clearTimeout(deadline);
-      if (!v || !updOk()) return false;
+      if (!v || rev !== stageRev || !updOk()) return false;
       var iat = Date.now(), o = { v: 1, iat: iat, exp: iat + TTL };
       if (v[0]) o.em = v[0];
       if (v[1]) o.ph = v[1];
@@ -215,7 +218,7 @@
       try { w.sessionStorage.setItem(STAGE_KEY, JSON.stringify(o)); } catch (_) { return false; }
       stageTimer = w.setTimeout(clearStage, TTL);
       return true;
-    }).catch(function () { w.clearTimeout(deadline); clearStage(); return false; });
+    }).catch(function () { w.clearTimeout(deadline); if (rev === stageRev) clearStage(); return false; });
   }
 
   function lead(o) {

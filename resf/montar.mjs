@@ -21,10 +21,18 @@ export function validar({ sigla, nome, dominio, form, config: c = {} }) {
   const nomes = (c.ids || []).map(i => i[0] + "|" + i[2]);
   if (new Set(nomes).size !== nomes.length) e.push("config.ids: duas páginas com o mesmo nome");
   if (!c.projects || !Object.keys(c.projects).length) e.push("config.projects");
+  if (c.obrigado && !["/obrigado", "/obrigado/"].includes(c.obrigado)) e.push("config.obrigado: só /obrigado ou /obrigado/ (medição e Meta conferem essa rota)");
   if (e.length) throw new Error("RESF runtime: configuração inválida → " + e.join("; "));
 }
 export const trocar = (txt, s) => txt.replaceAll("{{DOMINIO_RE}}", s.dominio.replaceAll(".", "\\.")).replaceAll("{{DOMINIO}}", s.dominio)
   .replaceAll("{{NOME}}", s.nome).replaceAll("{{U}}", s.sigla.toUpperCase()).replaceAll("{{l}}", s.sigla).replaceAll("{{N}}", String(s.form));
+
+/* Arquivos que o build PRECISA publicar na raiz do site, além do site.js. Sem isto a velocidade real não é medida. */
+export function publicos() {
+  const f = ["./resf-web-vitals.js", "../web-vitals/resf-web-vitals.js"].map(x => new URL(x, import.meta.url)).find(u => fs.existsSync(u));
+  if (!f) throw new Error("RESF runtime: falta resf-web-vitals.js");
+  return { "resf-web-vitals.js": fs.readFileSync(f, "utf8") };
+}
 
 export function montar(s) {
   validar(s);

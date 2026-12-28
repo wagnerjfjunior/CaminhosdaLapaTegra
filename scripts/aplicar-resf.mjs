@@ -1,7 +1,7 @@
 /* Aplica o núcleo RESF nas páginas estáticas. Gera assets/resf.js, assets/resf.css, /obrigado/, /politicadeprivacidade/ e os blocos comuns.
  * Pode rodar quantas vezes quiser: o resultado é o mesmo. --conferir falha se o que está no Git não é o que a configuração gera. */
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto";
-import { montar } from "../resf/montar.mjs"; import * as P from "../resf/partes.mjs"; import { validarNomes } from "../resf/validar-nomes.mjs";
+import { montar, publicos } from "../resf/montar.mjs"; import * as P from "../resf/partes.mjs"; import { validarNomes } from "../resf/validar-nomes.mjs";
 const C = JSON.parse(fs.readFileSync("site.config.json", "utf8")), l = C.sigla, POL = "/politicadeprivacidade/", D = `https://www.${C.dominio}`;
 const conferir = process.argv.includes("--conferir"), saida = {}, META = !!C.medicao.gateway;
 const EXTRA = [{ arquivo: "politicadeprivacidade/index.html", rota: POL, pagina: "cdl_privacidade", produto: "cdl_portfolio", nome: C.nome }, { arquivo: "obrigado/index.html", rota: "/obrigado/", pagina: "cdl_obrigado", produto: "cdl_portfolio", nome: C.nome }];
@@ -11,7 +11,7 @@ const config = { whatsapp: C.whatsapp, gtmId: C.medicao.gtm, ga4Id: C.medicao.ga
   lugares: { header: ".site-header", floating: ".quick" }, placementForm: "cdl_formulario", placementWa: "cdl_whatsapp", textoLivre: true, form: { phoneLocal: "Número com código de área", msgs: P.MSGS }, waGate: P.configWaGate() };
 const { js, hash } = montar({ sigla: l, nome: C.nome, dominio: C.dominio, form: C.form, config, extras: ["src/extras.js"] });
 const css = P.css(l) + fs.readFileSync("src/tema.css", "utf8"), hc = crypto.createHash("sha1").update(css).digest("hex").slice(0, 8);
-saida["assets/resf.js"] = js; saida["assets/resf.css"] = css; saida["resf-web-vitals.js"] = fs.readFileSync("resf/resf-web-vitals.js", "utf8");
+saida["assets/resf.js"] = js; saida["assets/resf.css"] = css; Object.assign(saida, publicos());
 const cabeca = `<!--RESF:cabeca--><link rel="stylesheet" href="/assets/resf.css?v=${hc}"><script src="/assets/resf.js?v=${hash}" defer></script><!--/RESF:cabeca-->`;
 const rodape = `<!--RESF:rodape--><div class="wrap rs-rodape"><p><a href="${POL}">Política de Privacidade</a></p>${P.gerenciar(l)}</div><!--/RESF:rodape-->`;
 const fim = `<!--RESF:fim-->${P.aviso({ sigla: l, meta: META, politica: POL })}\n${P.waGate({ sigla: l, politica: POL })}<!--/RESF:fim-->`;

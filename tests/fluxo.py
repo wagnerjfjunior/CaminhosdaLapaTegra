@@ -58,7 +58,7 @@ with sync_playwright() as pw:
         wa = [u for u in fora if "wa.me" in u] or [x.url for x in ctx.pages if "wa.me" in x.url]
         assert wa and "5511960779328" in wa[0] and nome in unquote(wa[0]), (wa, [x.url for x in ctx.pages])
         if "obrigado" in t.url:
-            s = n(t, "cdl_lead_success"); assert len(s) == 1 and s[0]["page_identity"] == pag, s; t.reload(); assert not n(t, "cdl_lead_success")
+            s = n(t, "cdl_lead_success"); assert len(s) == 1 and s[0]["page_identity"] == pag and s[0]["placement"] == "whatsapp_modal", s; t.reload(); assert not n(t, "cdl_lead_success")
         assert len(posts) == 1 and not erros, erros
         t.goto(H + rota); t.evaluate("scrollTo(0,document.body.scrollHeight)"); t.click("[data-cdl-manage]"); t.click("[data-cdl-reject]"); t.wait_for_timeout(300)
         assert not t.evaluate("CDLConsent.allowed('analytics')") and t.evaluate("window['ga-disable-G-3LN8SFKYGW']") is True; ctx.close()

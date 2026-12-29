@@ -2,8 +2,8 @@
   "_leia": "Fonte única de identidade, canal e medição. null = desligado. Depois de mudar: node scripts/aplicar-resf.mjs",
   "sigla": "cdl", "nome": "Caminhos da Lapa", "dominio": "caminhosdalapategra.com.br", "whatsapp": "5511960779328",
   "form": 46, "form_nota": "Form 46 é dividido com o MoreTegra. O site é reconhecido por form_placement = cdl_formulario ou cdl_whatsapp.",
-  "medicao": { "gtm": "GTM-P5PVR956", "ga4": "G-PMFXKF7HX1", "clarity": null, "gateway": null },
-  "privacidade": { "data": "28 de dezembro de 2026", "controlador": "Wagner J Fernandes Jr.", "creci": "297.586-F", "email": "wagnerjfjunior@gmail.com" },
+  "medicao": { "gtm": "GTM-P5PVR956", "ga4": "G-PMFXKF7HX1", "clarity": null, "gateway": { "endpoint": "https://t.caminhosdalapategra.com.br/v1/browser-events", "project": "cdl", "key": "pk_cdl_eAfknXGR5rXCfTVs0vnHyNHL" } },
+  "privacidade": { "data": "29 de dezembro de 2026", "controlador": "Wagner J Fernandes Jr.", "creci": "297.586-F", "email": "wagnerjfjunior@gmail.com" },
   "paginas": [
     { "arquivo": "index.html", "rota": "/", "pagina": "cdl_home", "produto": "cdl_portfolio", "nome": "Caminhos da Lapa" },
     { "arquivo": "jerivas/index.html", "rota": "/jerivas/", "pagina": "cdl_jerivas", "produto": "jerivas", "nome": "Caminhos da Lapa Jerivás" },

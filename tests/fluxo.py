@@ -14,7 +14,8 @@ def campos(body):
 
 with sync_playwright() as pw:
     kw = {"channel": "chrome"} if "--chrome" in sys.argv else {}
-    b = pw.chromium.launch(**kw)
+    # Proxy inexistente: o que escapar do route (fetch keepalive do gateway da Meta) morre aqui e não vira evento real.
+    b = pw.chromium.launch(args=["--proxy-server=http://127.0.0.1:9", "--proxy-bypass-list=<-loopback>"], **kw)
     def nova(ack=True, larg=390, host=H):
         ctx = b.new_context(viewport={"width": larg, "height": 844}); posts, fora, erros = [], [], []
         def rota(r):

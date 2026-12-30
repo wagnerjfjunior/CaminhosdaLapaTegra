@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         ctx, t, posts, fora, erros = nova(larg=1280); t.goto(H + rota + UTM); assert not med(fora); t.click("[data-cdl-accept]")
         v = n(t, "cdl_page_view"); assert len(v) == 1 and v[0]["page_identity"] == pag and v[0]["product_identity"] == prod, v
         t.wait_for_timeout(150); assert any("GTM-P5PVR956" in u for u in fora), fora
-        assert t.locator('a[href*="wa.me"]').count() == 0; assert t.locator("[data-cdl-wa-gate]").count() == 4
+        assert t.locator('a[href*="wa.me"]').count() == 0; assert t.locator("[data-cdl-wa-gate]").count() == (13 if rota == "/" else 4)
         t.click(".quick-wa"); assert nome in t.locator("[data-wag-title]").inner_text(); assert not any("wa.me" in u for u in fora)
         t.click("#cdl-wag-form button[type=submit]"); assert t.locator("[data-wag-msg]").inner_text() == "Informe seu nome."
         preenche(t, "#cdl-wag-form"); t.select_option("#cdl-wag-motivo", "visita"); t.click("#cdl-wag-form button[type=submit]")
@@ -65,6 +65,15 @@ with sync_playwright() as pw:
 
         # Largura: sem rolagem lateral em celular estreito.
         ctx, t, *_ = nova(larg=320); t.goto(H + rota); assert t.evaluate("document.documentElement.scrollWidth") <= 320, rota; ctx.close(); print("PASS", rota)
+
+    # Home: cada botão abre o cadastro com o motivo e o empreendimento certos, e a mensagem do WhatsApp sai pronta.
+    for seletor, motivo, frase in [(".hero .btn-primary", "informacoes", "Acessei a página Caminhos da Lapa no Caminhos da Lapa e gostaria de receber mais informações."), (".hero .btn-claro", "visita", "Acessei a página Caminhos da Lapa no Caminhos da Lapa e gostaria de agendar uma visita."), ("[data-produto='Garden Design'][data-motivo-wa=informacoes]", "informacoes", "Acessei a página Garden Design no Caminhos da Lapa e gostaria de receber mais informações."), ("[data-produto='Nova Vivere'][data-motivo-wa=visita]", "visita", "Acessei a página Nova Vivere no Caminhos da Lapa e gostaria de agendar uma visita."), (".cdl-pronto a", "disponibilidade", "Acessei a página Caminhos da Lapa ELO DUO no Caminhos da Lapa e gostaria de verificar a disponibilidade."), (".cdl-visita .btn-escuro", "localizacao", "Acessei a página Caminhos da Lapa no Caminhos da Lapa e gostaria de receber a localização do stand.")]:
+        ctx, t, posts, fora, erros = nova(); t.goto(H + "/"); t.click("[data-cdl-reject]"); t.click(seletor); t.wait_for_timeout(100)
+        assert t.input_value("#cdl-wag-motivo") == motivo; preenche(t, "#cdl-wag-form"); t.click("#cdl-wag-form button[type=submit]"); t.wait_for_url(re.compile("obrigado|wa.me")); t.wait_for_timeout(400)
+        msg = unquote(([u for u in fora if "wa.me" in u] or [x.url for x in ctx.pages if "wa.me" in x.url])[0]); assert "Olá, sou Ana Teste. " + frase in msg.replace("+", " "), msg
+        assert posts[0]["intent_type"] == motivo and len(posts) == 1 and not erros; print("PASS", seletor, "|", posts[0]["texto-livre"]); ctx.close()
+    # O endereço do stand só aparece no rodapé e nos dados estruturados.
+    corpo = re.sub(r"<(script|style|footer)\b.*?</\1>", "", (R / "index.html").read_text(), flags=re.S); assert "Fortunato" not in corpo
 
     # Resposta sem confirmação: não conta lead, não vai para obrigado e trava o reenvio.
     ctx, t, posts, fora, erros = nova(ack=False); t.goto(H + "/jerivas/"); t.click("[data-cdl-accept]"); preenche(t, "#cdl-lead-form"); t.click("#cdl-lead-form button[type=submit]"); t.wait_for_timeout(500)
